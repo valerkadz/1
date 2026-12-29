@@ -96,7 +96,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .lightbox img { max-width: 100%; max-height: 100%; border-radius: 16px; }
 .group-note { color: var(--muted); font-size: 14px; margin-top: 10px; }
 .scale-row { align-items: center; }
-.scale-row .size { width: 44px; text-transform: uppercase; }
+.scale-row .size { min-width: 4em; white-space: nowrap; }
 .scale-row .bar { flex: 1; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .scale-row .bar i { display: block; height: 100%; border-radius: 99px; background: var(--grad); }
 .sticky-cta { display: none; }
@@ -108,6 +108,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
   .hero-art { aspect-ratio: 16/11; order: -1; }
   section { padding: 52px 0; }
+  #prices:has(.scale-row) { padding-top: 80px; }
+  .prices:has(.scale-row) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
   .gallery, .gallery.photos { grid-template-columns: 1fr 1fr; }
   .contacts { grid-template-columns: 1fr; }
   .sticky-cta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45); }
@@ -139,7 +141,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
 <section id="prices"><div class="wrap">
   <h2>Услуги и цены</h2>
-  <div class="prices"><div class="card price-group"><h3>Наращивание</h3><ul><li class="scale-row"><b class="size">XS</b><div class="bar"><i style="width:35%"></i></div><span>2 400 ₽</span></li><li class="scale-row"><b class="size">S</b><div class="bar"><i style="width:48%"></i></div><span>2 600 ₽</span></li><li class="scale-row"><b class="size">M</b><div class="bar"><i style="width:61%"></i></div><span>2 800 ₽</span></li><li class="scale-row"><b class="size">L</b><div class="bar"><i style="width:74%"></i></div><span>3 000 ₽</span></li><li class="scale-row"><b class="size">XL</b><div class="bar"><i style="width:87%"></i></div><span>3 200 ₽</span></li><li class="scale-row"><b class="size">XXL</b><div class="bar"><i style="width:100%"></i></div><span>3 400 ₽</span></li></ul><p class="group-note">Цена зависит от длины. Перед работой покажу, как выглядит каждая длина.</p></div><div class="card price-group"><h3>Коррекция и дизайн</h3><ul><li><div><b>Коррекция</b><small>от цены наращивания: например, длина M — 2 600 ₽</small></div><span>−200 ₽</span></li><li><div><b>Френч на все ногти</b></div><span>250 ₽</span></li><li><div><b>Френч на 1–4 ногтя</b></div><span>100 ₽</span></li><li><div><b>Стразы, шипы, рисунки, объёмные детали</b><small>от 4 ногтей или в большом объёме</small></div><span>300 ₽</span></li></ul></div></div>
+  <div class="prices"><div class="card price-group"><h3>Наращивание</h3><ul><li class="scale-row"><b class="size">до S</b><div class="bar"><i style="width:35%"></i></div><span>3 500 ₽</span></li><li class="scale-row"><b class="size">до L</b><div class="bar"><i style="width:67%"></i></div><span>5 000 ₽</span></li><li class="scale-row"><b class="size">до XXL</b><div class="bar"><i style="width:100%"></i></div><span>6 500 ₽</span></li></ul><p class="group-note">Цена зависит от длины. Перед работой покажу, как выглядит каждая длина.</p></div><div class="card price-group"><h3>Коррекция и дизайн</h3><ul><li><div><b>Коррекция</b></div><span>200 ₽</span></li><li><div><b>Френч</b></div><span>300 ₽</span></li><li><div><b>Лёгкий дизайн</b><small>Кошачий глаз, стразы, слайдеры</small></div><span>300 ₽</span></li><li><div><b>Сложный дизайн</b><small>Рисунки, фигурки, аквариумный дизайн</small></div><span>500 ₽</span></li></ul></div></div><p class="group-note">При опоздании больше чем на 15 минут доплата составит 500 ₽.</p>
 </div></section>
 
 <section id="about"><div class="wrap">

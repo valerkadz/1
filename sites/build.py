@@ -44,6 +44,7 @@ def render(d):
         note = f'<p class="group-note">{e(group["note"])}</p>' if group.get("note") else ""
         services += f"""<div class="card price-group"><h3>{e(group['title'])}</h3><ul>{rows}</ul>{note}</div>"""
 
+    price_note = f'<p class="group-note">{e(d["price_note"])}</p>' if d.get("price_note") else ""
     features = "".join(
         f"""<div class="feature"><div class="f-ico">{f['icon']}</div><h3>{e(f['title'])}</h3><p>{e(f['text'])}</p></div>"""
         for f in d["features"]
@@ -181,7 +182,7 @@ footer .wrap {{ display: flex; justify-content: space-between; flex-wrap: wrap; 
 .lightbox img {{ max-width: 100%; max-height: 100%; border-radius: 16px; }}
 .group-note {{ color: var(--muted); font-size: 14px; margin-top: 10px; }}
 .scale-row {{ align-items: center; }}
-.scale-row .size {{ width: 44px; text-transform: uppercase; }}
+.scale-row .size {{ min-width: 4em; white-space: nowrap; }}
 .scale-row .bar {{ flex: 1; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }}
 .scale-row .bar i {{ display: block; height: 100%; border-radius: 99px; background: var(--grad); }}
 .sticky-cta {{ display: none; }}
@@ -193,6 +194,8 @@ footer .wrap {{ display: flex; justify-content: space-between; flex-wrap: wrap; 
   .hero .wrap {{ grid-template-columns: 1fr; gap: 32px; }}
   .hero-art {{ aspect-ratio: 16/11; order: -1; }}
   section {{ padding: 52px 0; }}
+  #prices:has(.scale-row) {{ padding-top: 80px; }}
+  .prices:has(.scale-row) {{ grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }}
   .gallery, .gallery.photos {{ grid-template-columns: 1fr 1fr; }}
   .contacts {{ grid-template-columns: 1fr; }}
   .sticky-cta {{ display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45); }}
@@ -224,7 +227,7 @@ footer .wrap {{ display: flex; justify-content: space-between; flex-wrap: wrap; 
 
 <section id="prices"><div class="wrap">
   <h2>Услуги и цены</h2>
-  <div class="prices">{services}</div>
+  <div class="prices">{services}</div>{price_note}
 </div></section>
 
 <section id="about"><div class="wrap">
